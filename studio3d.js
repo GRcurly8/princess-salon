@@ -12,10 +12,29 @@
      Fine-Art Film LUTs, Freehand Overlay Brush & High-Res Vogue PNG Export
    ========================================================================== */
 
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { VRMLoaderPlugin, VRMUtils } from '@pixiv/three-vrm';
+const _setLoadMsg = (t, s, p) => {
+  const te = document.getElementById('loading-title');
+  const se = document.getElementById('loading-sub');
+  const be = document.getElementById('loading-bar-fill');
+  if (te && t) te.textContent = t;
+  if (se && s) se.textContent = s;
+  if (be && p !== undefined) be.style.width = p + '%';
+};
+
+_setLoadMsg('Đang nạp lõi đồ họa WebGL 3D...', 'Bước 1/3: Nạp Three.js & VRM...', 10);
+
+let THREE, OrbitControls, GLTFLoader, VRMLoaderPlugin, VRMUtils;
+try {
+  THREE = await import('three');
+  _setLoadMsg('Đang nạp lõi đồ họa WebGL 3D...', 'Bước 2/3: Nạp OrbitControls & GLTFLoader...', 24);
+  ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+  ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
+  _setLoadMsg('Đang nạp lõi đồ họa WebGL 3D...', 'Bước 3/3: Nạp bộ máy nhân vật 3D VRM...', 38);
+  ({ VRMLoaderPlugin, VRMUtils } = await import('@pixiv/three-vrm'));
+} catch (err) {
+  _setLoadMsg('Lỗi nạp thư viện 3D', String(err && err.message ? err.message : err), 100);
+  throw err;
+}
 
 /* ==========================================================================
    1. CATALOGS & PRESETS
@@ -1829,5 +1848,7 @@ syncLighting();
 syncGrading();
 updateHUD();
 renderInspector();
-loadMuseVRM('tocMay');
 animate();
+loadMuseVRM('tocMay').catch((err) => {
+  _setLoadMsg('Không thể tải mô hình 3D', String(err && err.message ? err.message : err), 100);
+});
