@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>L'ATELIER ROYAL 3D — Mỹ Thuật Trang Điểm &amp; Phục Trang Tóc Mây · Tóc Xù</title>
-  <meta name="description" content="Studio mỹ thuật trang điểm, tạo hình 3D, ánh sáng điện ảnh và thời trang Haute Couture cho Công Chúa Tóc Mây và Công Chúa Tóc Xù." />
+  <title>L'ATELIER ROYAL 3D — Game Mỹ Thuật 3D Trang Điểm &amp; Phục Trang Công Chúa</title>
+  <meta name="description" content="Trải nghiệm 3D WebGL xoay 360° thực thụ: trang điểm, nhuộm tóc, phối váy dạ hội Haute Couture, điều khiển ánh sáng 3D &amp; chụp bìa tạp chí cho Công Chúa Tóc Mây và Công Chúa Tóc Xù." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+        "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.2.1/lib/three-vrm.module.min.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <!-- TOP EDITORIAL HEADER -->
@@ -22,18 +31,18 @@
       </div>
       <div>
         <h1 class="brand-title">L'Atelier Royal 3D</h1>
-        <div class="brand-sub">Studio Mỹ Thuật · Trang Điểm &amp; Haute Couture</div>
+        <div class="brand-sub">WebGL 3D Real-Time · Trang Điểm, Ánh Sáng &amp; Couture</div>
       </div>
     </div>
 
-    <div class="muse-switch" role="tablist" aria-label="Chọn nàng thơ công chúa">
+    <div class="muse-switch" role="tablist" aria-label="Chọn nàng thơ công chúa 3D">
       <button type="button" class="muse-btn active" id="muse-toc-may" role="tab" aria-selected="true">
         <span class="muse-gem" style="background:#F3CA67;color:#F3CA67"></span>
-        Công Chúa Tóc Mây
+        Công Chúa Tóc Mây 3D
       </button>
       <button type="button" class="muse-btn" id="muse-toc-xu" role="tab" aria-selected="false">
         <span class="muse-gem" style="background:#DE5B22;color:#DE5B22"></span>
-        Công Chúa Tóc Xù
+        Công Chúa Tóc Xù 3D
       </button>
     </div>
 
@@ -44,110 +53,113 @@
       </button>
       <button type="button" class="h-btn" id="randomize-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.2 6.8H21l-5.5 4 2.1 6.7L12 15.4l-5.6 4.1 2.1-6.7L3 8.8h6.8L12 2z"></path></svg>
-        <span>Cảm hứng ngẫu nhiên</span>
+        <span>Phối Ngẫu Nhiên</span>
       </button>
       <button type="button" class="h-btn gold-cta" id="open-export-btn">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-        <span>Xuất Bìa Tạp Chí &amp; Ảnh Đôi</span>
+        <span>Chụp Bìa Tạp Chí</span>
       </button>
     </div>
   </header>
 
-  <!-- 3-COLUMN FINE-ART STUDIO WORKSPACE -->
+  <!-- 3-COLUMN REAL 3D STUDIO WORKSPACE -->
   <main class="studio-workspace">
     <!-- LEFT VERTICAL MODE RAIL -->
-    <nav class="mode-rail" role="tablist" aria-label="Chế độ xưởng nghệ thuật">
+    <nav class="mode-rail" role="tablist" aria-label="Công cụ mỹ thuật 3D">
       <button type="button" class="rail-btn active" data-mode="makeup" role="tab" aria-selected="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path></svg>
         Trang Điểm
       </button>
-      <button type="button" class="rail-btn" data-mode="brush" role="tab" aria-selected="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"></path><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path></svg>
-        Cọ Vẽ Tay
-      </button>
       <button type="button" class="rail-btn" data-mode="hair" role="tab" aria-selected="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c4.5 0 7 3.2 7 8 0 3.5-1.5 7-3 9.5M12 3C7.5 3 5 6.2 5 11c0 3.5 1.5 7 3 9.5"></path><path d="M8 9c1.5 1.5 6.5 1.5 8 0"></path></svg>
-        Mái Tóc
+        Tóc &amp; Vương Miện
       </button>
       <button type="button" class="rail-btn" data-mode="couture" role="tab" aria-selected="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3l4 3 4-3 2 5-3 2 4 11H5l4-11-3-2 2-5z"></path></svg>
-        Phục Trang
+        Váy Couture
+      </button>
+      <button type="button" class="rail-btn" data-mode="pose" role="tab" aria-selected="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"></circle><path d="M12 8v6M7 10l5 1.5L17 10M9 21l3-7 3 7"></path></svg>
+        Dáng &amp; Biểu Cảm
       </button>
       <button type="button" class="rail-btn" data-mode="lighting" role="tab" aria-selected="false">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
         Ánh Sáng 3D
       </button>
+      <button type="button" class="rail-btn" data-mode="brush" role="tab" aria-selected="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"></path><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"></path></svg>
+        Vẽ Phép Màu
+      </button>
       <button type="button" class="rail-btn" data-mode="challenge" role="tab" aria-selected="false">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>
         Thử Thách
       </button>
     </nav>
 
-    <!-- CENTER: 3D INTERACTIVE VIEWPORT -->
-    <section class="viewport-column" aria-label="Sân khấu 3D công chúa">
+    <!-- CENTER: REAL THREE.JS 360° 3D VIEWPORT -->
+    <section class="viewport-column" aria-label="Sân khấu 3D xoay 360 độ">
       <div class="stage-frame" id="stage-frame">
         <div class="stage-top-hud">
-          <div class="hud-chip" id="hud-muse-label">Công Chúa Tóc Mây · <strong>Aurelia</strong></div>
-          <div class="hud-chip" id="hud-art-score">Điểm Mỹ Thuật: <strong>95/100</strong></div>
+          <div class="hud-chip" id="hud-muse-label">Công Chúa Tóc Mây 3D · <strong>Aurelia</strong></div>
+          <div class="hud-chip" id="hud-art-score">Điểm Mỹ Thuật: <strong>96/100</strong></div>
         </div>
 
-        <div class="tilt-container" id="tilt-container">
-          <canvas id="master-canvas" class="render-layer" aria-label="Chân dung 3D công chúa"></canvas>
-          <canvas id="makeup-canvas" class="render-layer view-only" aria-label="Lớp vẽ trang điểm tự do"></canvas>
-          <canvas id="atmosphere-canvas" class="render-layer" aria-hidden="true"></canvas>
-          <div id="film-grain" class="render-layer" aria-hidden="true"></div>
+        <!-- Real WebGL 3D Canvas Container -->
+        <div id="webgl-mount" class="render-layer"></div>
+        <!-- Optional Freehand Fairy/Artistic Overlay Canvas -->
+        <canvas id="art-overlay-canvas" class="render-layer view-only" aria-label="Lớp vẽ hiệu ứng mỹ thuật"></canvas>
+        <!-- Film Grain -->
+        <div id="film-grain" class="render-layer" aria-hidden="true"></div>
+
+        <!-- 3D Model Loading Curtain -->
+        <div class="loading-curtain" id="loading-curtain">
+          <div class="loading-ring"></div>
+          <div class="loading-title" id="loading-title">Đang khởi tạo mô hình 3D Hoàng Gia...</div>
+          <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
+          <div class="loading-sub" id="loading-sub">Tải hình khối 3D, vật lý tóc &amp; ánh sáng sân khấu</div>
         </div>
 
-        <!-- Before / After Comparison Curtain -->
-        <div class="before-clip" id="before-clip">
-          <canvas id="before-canvas" class="render-layer"></canvas>
-        </div>
-        <div class="split-handle" id="split-handle" aria-label="Kéo để so sánh trước và sau trang điểm">
-          <div class="split-knob">⇆</div>
-        </div>
-
-        <!-- Draggable 3D Key-Light Source Orb -->
-        <div class="light-orb" id="light-orb" title="Kéo nguồn sáng 3D để đổi hướng chiếu sáng lên khuôn mặt"></div>
+        <div class="orbit-hint" id="orbit-hint">Kéo để xoay 3D 360° · Cuộn chuột để phóng to cận mặt</div>
       </div>
 
-      <!-- STAGE CAMERA & STUDIO DOCK -->
+      <!-- CAMERA & 3D QUICK DOCK -->
       <div class="stage-dock">
-        <div class="dock-group" role="group" aria-label="Góc máy quay">
-          <button type="button" class="dock-btn active" data-cam="full">Toàn Thân</button>
-          <button type="button" class="dock-btn" data-cam="editorial">Bán Thân</button>
-          <button type="button" class="dock-btn" data-cam="closeup">Cận Mặt Makeup</button>
+        <div class="dock-group" role="group" aria-label="Góc máy 3D">
+          <button type="button" class="dock-btn active" data-cam="full">Toàn Thân 3D</button>
+          <button type="button" class="dock-btn" data-cam="bust">Bán Thân Couture</button>
+          <button type="button" class="dock-btn" data-cam="face">Cận Mặt Trang Điểm</button>
+          <button type="button" class="dock-btn" data-cam="side">Góc Nghiêng Điện Ảnh</button>
         </div>
 
         <div class="dock-group">
-          <button type="button" class="dock-btn" id="before-after-btn">So Sánh Trước/Sau</button>
-          <button type="button" class="dock-btn active" id="tilt-toggle-btn">Nghiêng 3D</button>
+          <button type="button" class="dock-btn" id="turntable-btn">Tự Xoay 360°</button>
           <button type="button" class="dock-btn" id="reset-muse-btn">Nguyên Bản</button>
         </div>
       </div>
     </section>
 
-    <!-- RIGHT INSPECTOR PANEL -->
-    <aside class="inspector-panel" aria-label="Bảng công cụ nghệ thuật">
+    <!-- RIGHT STUDIO INSPECTOR -->
+    <aside class="inspector-panel" aria-label="Bảng thiết kế 3D">
       <div class="inspector-header">
-        <h2 id="inspector-title">Phòng Trang Điểm Cao Cấp</h2>
-        <span id="inspector-subtitle">Cosmetic Lab</span>
+        <h2 id="inspector-title">Trang Điểm 3D Trực Tiếp</h2>
+        <span id="inspector-subtitle">Real-Time UV Cosmetics</span>
       </div>
       <div class="inspector-body" id="inspector-body"></div>
     </aside>
   </main>
 
-  <!-- MODAL: VOGUE EDITORIAL COVER & ROYAL DUO -->
+  <!-- MODAL: VOGUE EDITORIAL COVER EXPORT -->
   <div class="modal-overlay" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-title">
     <div class="modal-card">
       <div class="modal-top">
-        <h2 id="export-title">Bìa Tạp Chí L'Atelier Vogue</h2>
-        <button type="button" class="h-btn" id="close-export-btn" aria-label="Đóng cửa sổ">Đóng ✕</button>
+        <h2 id="export-title">Bìa Tạp Chí L'Atelier 3D</h2>
+        <button type="button" class="h-btn" id="close-export-btn" aria-label="Đóng">Đóng ✕</button>
       </div>
 
       <div class="chip-wrap">
-        <button type="button" class="atelier-chip active" data-export-style="vogue">Bìa Tạp Chí Vogue (Ảnh Đơn)</button>
-        <button type="button" class="atelier-chip" data-export-style="duo">Ảnh Đôi Hoàng Gia (Tóc Mây &amp; Tóc Xù)</button>
-        <button type="button" class="atelier-chip" data-export-style="museum">Khung Tranh Bảo Tàng Mỹ Thuật</button>
+        <button type="button" class="atelier-chip active" data-export-style="vogue">Bìa Tạp Chí Vogue 3D</button>
+        <button type="button" class="atelier-chip" data-export-style="museum">Khung Tranh Bảo Tàng</button>
+        <button type="button" class="atelier-chip" data-export-style="clean">Ảnh 3D Nguyên Bản</button>
       </div>
 
       <div class="modal-preview-wrap">
@@ -156,17 +168,16 @@
 
       <div class="modal-footer">
         <div style="font-size:0.82rem;color:var(--muted);" id="export-critique">
-          Nhận xét giám tuyển: Hòa sắc điện ảnh cân bằng, điểm sáng mắt &amp; khối ánh sáng sống động.
+          Bản kết xuất WebGL 3D thời gian thực.
         </div>
         <button type="button" class="h-btn gold-cta" id="download-png-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>
-          Tải Tác Phẩm Độ Phân Giải Cao (.PNG)
+          Tải Ảnh 3D (.PNG)
         </button>
       </div>
     </div>
   </div>
 
-  <script src="./painter.js"></script>
-  <script src="./app.js"></script>
+  <script type="module" src="./studio3d.js"></script>
 </body>
 </html>
