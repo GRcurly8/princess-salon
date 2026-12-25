@@ -238,7 +238,7 @@ const DEFAULTS = {
     skin: 'orig',
     hairColor: 'copper',
     hairFlowers: false,
-    extraCurls: true,
+    extraCurls: false,
     dress: 'highland-emerald',
     cape: true,
     headpiece: 'emerald-crown',
@@ -263,8 +263,8 @@ const state = {
   lighting: {
     angle: 35,
     elevation: 28,
-    intensity: 1.55,
-    rimIntensity: 1.35,
+    intensity: 1.12,
+    rimIntensity: 1.25,
     color: '#FFE1A8'
   },
   grading: {
@@ -325,7 +325,7 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
+renderer.toneMappingExposure = 0.98;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -345,21 +345,21 @@ controls.minPolarAngle = Math.PI * 0.18;
 controls.update();
 
 /* 3-Point Cinema Lighting Rig */
-const hemiLight = new THREE.HemisphereLight('#FFF5F8', '#33204A', 0.95);
+const hemiLight = new THREE.HemisphereLight('#FFF5F8', '#33204A', 0.68);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight('#FFE1A8', 1.55);
+const keyLight = new THREE.DirectionalLight('#FFE1A8', 1.12);
 keyLight.position.set(1.6, 2.4, 2.2);
 keyLight.castShadow = true;
 keyLight.shadow.mapSize.set(1024, 1024);
 keyLight.shadow.bias = -0.0005;
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight('#F7C8FF', 1.35);
+const rimLight = new THREE.DirectionalLight('#F7C8FF', 1.25);
 rimLight.position.set(-1.8, 2.2, -2.0);
 scene.add(rimLight);
 
-const fillLight = new THREE.PointLight('#E6B8FF', 0.6, 8);
+const fillLight = new THREE.PointLight('#E6B8FF', 0.35, 8);
 fillLight.position.set(-1.5, 1.3, 1.4);
 scene.add(fillLight);
 
@@ -593,23 +593,27 @@ function build3DExtraCurls(hairHex) {
   const g = new THREE.Group();
   const mat = new THREE.MeshStandardMaterial({
     color: hairHex || '#DB4B18',
-    roughness: 0.48,
-    metalness: 0.08
+    roughness: 0.42,
+    metalness: 0.1
   });
-  // Layered sculpted 3D spiral torus curls framing the shoulders like Brave/Merida!
-  const spots = [
-    [-0.145, 0.03, -0.03, 0.048], [0.145, 0.03, -0.03, 0.048],
-    [-0.17, -0.05, -0.04, 0.054], [0.17, -0.05, -0.04, 0.054],
-    [-0.185, -0.14, -0.05, 0.056], [0.185, -0.14, -0.05, 0.056],
-    [-0.155, -0.22, -0.06, 0.05], [0.155, -0.22, -0.06, 0.05],
-    [-0.105, 0.11, -0.04, 0.048], [0.105, 0.11, -0.04, 0.048],
-    [0, 0.135, -0.07, 0.054], [-0.08, -0.18, -0.12, 0.062], [0.08, -0.18, -0.12, 0.062]
+  // Delicate sculpted helix ribbon curls flowing cleanly behind ears & shoulders
+  const spirals = [
+    [-0.125, -0.02, -0.06, -1], [0.125, -0.02, -0.06, 1],
+    [-0.15, -0.08, -0.09, -1], [0.15, -0.08, -0.09, 1],
+    [-0.10, -0.06, -0.12, -1], [0.10, -0.06, -0.12, 1],
+    [0, -0.08, -0.135, 1]
   ];
-  spots.forEach(([x, y, z, r], i) => {
-    const curl = new THREE.Mesh(new THREE.TorusKnotGeometry(r * 0.68, r * 0.26, 36, 8, 2, 3), mat);
-    curl.position.set(x, y, z);
-    curl.rotation.set(i * 0.6, i * 0.9, i * 0.4);
-    g.add(curl);
+  spirals.forEach(([bx, by, bz, dir]) => {
+    const pts = [];
+    for (let t = 0; t <= 24; t++) {
+      const u = t / 24;
+      const rad = 0.016 + u * 0.012;
+      const ang = u * Math.PI * 5.2 * dir;
+      pts.push(new THREE.Vector3(bx + Math.cos(ang) * rad, by - u * 0.28, bz + Math.sin(ang) * rad));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.012, 8, false), mat);
+    g.add(tube);
   });
   return g;
 }
@@ -651,14 +655,14 @@ function build3DBallgown(dressDef, capeOn) {
     side: THREE.DoubleSide
   });
 
-  // Sculpted pleated Royal Princess Ballgown Skirt via LatheGeometry
+  // Sculpted pleated Royal Princess Ballgown Skirt sitting cleanly at natural waist
   const pts = [
-    new THREE.Vector2(0.115, 0.06),
-    new THREE.Vector2(0.14, 0.0),
-    new THREE.Vector2(0.24, -0.18),
-    new THREE.Vector2(0.38, -0.45),
-    new THREE.Vector2(0.51, -0.75),
-    new THREE.Vector2(0.58, -0.94)
+    new THREE.Vector2(0.112, -0.01),
+    new THREE.Vector2(0.145, -0.06),
+    new THREE.Vector2(0.26, -0.24),
+    new THREE.Vector2(0.41, -0.52),
+    new THREE.Vector2(0.54, -0.80),
+    new THREE.Vector2(0.60, -0.96)
   ];
   const skirtGeo = new THREE.LatheGeometry(pts, 48);
   // Subtle organic vertical drapery ripples
@@ -668,7 +672,7 @@ function build3DBallgown(dressDef, capeOn) {
     const y = pos.getY(i);
     const z = pos.getZ(i);
     const ang = Math.atan2(z, x);
-    const flare = Math.max(0, (-y) / 0.94);
+    const flare = Math.max(0, (-y) / 0.96);
     const wave = 1 + Math.sin(ang * 10) * 0.045 * flare;
     pos.setX(i, x * wave);
     pos.setZ(i, z * wave);
@@ -680,35 +684,35 @@ function build3DBallgown(dressDef, capeOn) {
   skirt.receiveShadow = true;
   g.add(skirt);
 
-  // Royal Gold Jewel Belt at waist
+  // Royal Gold Jewel Belt at waist (facing +Z in hipAttach space)
   const belt = new THREE.Mesh(
-    new THREE.TorusGeometry(0.132, 0.012, 12, 36),
+    new THREE.TorusGeometry(0.128, 0.011, 12, 36),
     new THREE.MeshStandardMaterial({ color: dressDef.trim, metalness: 0.9, roughness: 0.18 })
   );
   belt.rotation.x = Math.PI / 2;
-  belt.position.y = 0.04;
+  belt.position.y = -0.01;
   g.add(belt);
 
   const clasp = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.022, 0),
-    new THREE.MeshStandardMaterial({ color: '#FFFFFF', emissive: dressDef.main, emissiveIntensity: 0.4, metalness: 0.3, roughness: 0.1 })
+    new THREE.OctahedronGeometry(0.02, 0),
+    new THREE.MeshStandardMaterial({ color: '#FFFFFF', emissive: dressDef.main, emissiveIntensity: 0.45, metalness: 0.3, roughness: 0.1 })
   );
-  clasp.position.set(0, 0.04, 0.142);
+  clasp.position.set(0, -0.01, 0.136);
   g.add(clasp);
 
-  // Translucent Sheer Couture Cape behind back
+  // Translucent Sheer Couture Cape flowing strictly BEHIND her back (-Z)!
   if (capeOn) {
-    const capeGeo = new THREE.CylinderGeometry(0.16, 0.62, 1.18, 28, 1, true, Math.PI * 0.68, Math.PI * 0.64);
+    const capeGeo = new THREE.CylinderGeometry(0.15, 0.62, 1.24, 28, 1, true, Math.PI * 0.72, Math.PI * 0.56);
     const capeMat = new THREE.MeshPhysicalMaterial({
       color: dressDef.main,
-      roughness: 0.25,
-      metalness: 0.15,
+      roughness: 0.28,
+      metalness: 0.14,
       transparent: true,
-      opacity: 0.56,
+      opacity: 0.48,
       side: THREE.DoubleSide
     });
     const cape = new THREE.Mesh(capeGeo, capeMat);
-    cape.position.set(0, -0.32, -0.05);
+    cape.position.set(0, -0.34, -0.08);
     g.add(cape);
   }
 
@@ -737,10 +741,10 @@ function rebuild3DProp(propId) {
     rimTop.position.y = 0.092;
     lantern.add(rimTop);
 
-    // REAL warm PointLight casting golden glow onto her 3D cheeks & hair!
-    const pl = new THREE.PointLight('#FFBE55', 1.9, 3.6);
+    // REAL warm PointLight casting soft golden glow onto her 3D cheeks & hair!
+    const pl = new THREE.PointLight('#FFBE55', 1.15, 3.6);
     lantern.add(pl);
-    lantern.position.set(0.46, 1.38, 0.36);
+    lantern.position.set(0.54, 1.38, 0.14);
     propRoot.add(lantern);
     activePropAnim = (t) => {
       lantern.position.y = 1.38 + Math.sin(t * 1.6) * 0.055;
@@ -748,18 +752,24 @@ function rebuild3DProp(propId) {
     };
   } else if (propId === 'wisps') {
     const wisps = [];
-    for (let i = 0; i < 4; i++) {
+    const anchors = [
+      [-0.56, 1.48, -0.22],
+      [0.58, 1.34, -0.18],
+      [-0.44, 0.98, -0.32],
+      [0.48, 1.62, -0.38]
+    ];
+    anchors.forEach(([ax, ay, az], i) => {
       const w = new THREE.Group();
-      w.add(new THREE.Mesh(new THREE.SphereGeometry(0.032, 14, 14), new THREE.MeshBasicMaterial({ color: '#E0FAFF' })));
-      w.add(new THREE.Mesh(new THREE.SphereGeometry(0.064, 14, 14), new THREE.MeshBasicMaterial({ color: '#38BDF8', transparent: true, opacity: 0.35 })));
-      if (i === 0) w.add(new THREE.PointLight('#56CCF2', 1.6, 3.4));
+      w.add(new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 12), new THREE.MeshBasicMaterial({ color: '#E0FAFF' })));
+      w.add(new THREE.Mesh(new THREE.SphereGeometry(0.048, 12, 12), new THREE.MeshBasicMaterial({ color: '#38BDF8', transparent: true, opacity: 0.32 })));
+      if (i === 0) w.add(new THREE.PointLight('#56CCF2', 1.1, 3.2));
+      w.position.set(ax, ay, az);
       propRoot.add(w);
-      wisps.push(w);
-    }
+      wisps.push({ w, ax, ay, az, i });
+    });
     activePropAnim = (t) => {
-      wisps.forEach((w, i) => {
-        const a = t * (0.7 + i * 0.15) + i * 1.6;
-        w.position.set(Math.cos(a) * (0.48 + i * 0.07), 1.18 + Math.sin(t * 1.9 + i) * 0.16, Math.sin(a) * 0.42);
+      wisps.forEach(({ w, ax, ay, az, i }) => {
+        w.position.set(ax + Math.sin(t * 0.9 + i) * 0.08, ay + Math.cos(t * 1.4 + i) * 0.09, az);
       });
     };
   } else if (propId === 'butterflies') {
@@ -1221,9 +1231,12 @@ async function loadMuseVRM(museKey) {
   const hipsBone = vrm.humanoid?.getNormalizedBoneNode('hips') || vrm.scene;
 
   const headAttach = new THREE.Group();
+  // VRM0 rotates root 180deg around Y, so flip attach group so +Z faces forward toward viewer!
+  headAttach.rotation.y = Math.PI;
   headBone.add(headAttach);
 
   const hipAttach = new THREE.Group();
+  hipAttach.rotation.y = Math.PI;
   hipsBone.add(hipAttach);
 
   const rec = {
