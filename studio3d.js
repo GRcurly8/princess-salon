@@ -222,7 +222,7 @@ const DEFAULTS = {
     cape: true,
     headpiece: 'sun-tiara',
     prop: 'lantern',
-    expression: 'happy',
+    expression: 'gentle',
     pose: 'heart',
     scene: 'lantern-dusk'
   },
@@ -931,18 +931,18 @@ function paintFaceMakeupTexture(origImg, look) {
     }
   }
 
-  // Lipstick on 3D lips UV
+  // Lipstick on 3D lips UV (precision-aligned to VRoid mouth center)
   const lip = byId(CATALOG.LIPS, look.lip);
   if (lip.color !== 'none') {
     ctx.save();
     ctx.globalCompositeOperation = 'multiply';
-    const lg = ctx.createRadialGradient(0.5 * w, 0.725 * h, 0, 0.5 * w, 0.725 * h, 0.048 * w);
+    const lg = ctx.createRadialGradient(0.5 * w, 0.742 * h, 0, 0.5 * w, 0.742 * h, 0.044 * w);
     lg.addColorStop(0, lip.color + 'E0');
     lg.addColorStop(0.7, lip.color + '99');
     lg.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = lg;
     ctx.beginPath();
-    ctx.ellipse(0.5 * w, 0.725 * h, 0.048 * w, 0.022 * h, 0, 0, Math.PI * 2);
+    ctx.ellipse(0.5 * w, 0.742 * h, 0.044 * w, 0.019 * h, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
@@ -950,7 +950,7 @@ function paintFaceMakeupTexture(origImg, look) {
       ctx.save();
       ctx.fillStyle = 'rgba(255,255,255,0.68)';
       ctx.beginPath();
-      ctx.ellipse(0.495 * w, 0.731 * h, 0.016 * w, 0.005 * h, 0, 0, Math.PI * 2);
+      ctx.ellipse(0.496 * w, 0.748 * h, 0.015 * w, 0.0045 * h, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -1262,10 +1262,10 @@ function setCameraPreset(preset) {
   document.querySelectorAll('[data-cam]').forEach((b) => b.classList.toggle('active', b.dataset.cam === preset));
 
   const presets = {
-    full: { pos: new THREE.Vector3(0, 1.24, 2.55), target: new THREE.Vector3(0, 0.94, 0) },
-    bust: { pos: new THREE.Vector3(0.14, 1.38, 1.32), target: new THREE.Vector3(0, 1.24, 0) },
-    face: { pos: new THREE.Vector3(0, 1.44, 0.68), target: new THREE.Vector3(0, 1.41, 0) },
-    side: { pos: new THREE.Vector3(0.88, 1.38, 1.15), target: new THREE.Vector3(0, 1.28, 0) }
+    full: { pos: new THREE.Vector3(0, 1.22, 2.55), target: new THREE.Vector3(0, 0.96, 0) },
+    bust: { pos: new THREE.Vector3(0.12, 1.38, 1.58), target: new THREE.Vector3(0, 1.32, 0) },
+    face: { pos: new THREE.Vector3(0, 1.46, 0.86), target: new THREE.Vector3(0, 1.43, 0) },
+    side: { pos: new THREE.Vector3(0.92, 1.40, 1.25), target: new THREE.Vector3(0, 1.32, 0) }
   };
   const goal = presets[preset] || presets.full;
   camTween = {
