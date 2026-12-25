@@ -745,6 +745,93 @@ input[type="range"] {
 }
 
 /* ==========================================================================
+   3D LOADING CURTAIN & ORBIT HINT
+   ========================================================================== */
+#webgl-mount canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+}
+
+.loading-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: radial-gradient(circle at 50% 42%, #24193A 0%, #0D0916 80%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 28px;
+  text-align: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.loading-curtain.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loading-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(223, 192, 138, 0.2);
+  border-top-color: var(--gold-bright);
+  animation: spin3d 0.9s linear infinite;
+}
+@keyframes spin3d { to { transform: rotate(360deg); } }
+.loading-title {
+  font-family: var(--font-editorial);
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+}
+.loading-bar-wrap {
+  width: min(280px, 78%);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%;
+  width: 8%;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  transition: width 0.25s ease;
+}
+.loading-sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.orbit-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(12, 9, 20, 0.68);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(223, 192, 138, 0.26);
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#art-overlay-canvas {
+  z-index: 10;
+  cursor: crosshair;
+}
+#art-overlay-canvas.view-only {
+  pointer-events: none;
+  cursor: default;
+}
+
+/* ==========================================================================
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 1120px) {
